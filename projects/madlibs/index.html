@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mad Libs · Elena Yuran Bai</title>
+  <meta name="description" content="Mad Libs is a fill-in-the-blank protocol and website for reproducing the findings of HCI and AI papers with coding agents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="../../index.html">Elena Yuran Bai</a>
+    <nav><a href="../../index.html#projects" class="on">Projects</a><a href="../../index.html#writing">Writing</a><a href="../../index.html#making">Art and Making</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+  </header>
+
+  <main class="case">
+    <header class="case-head">
+      <p class="eyebrow">Project · UCLA CS 269 · 2026</p>
+      <h1>Mad Libs</h1>
+      <p class="lead">A protocol for having a coding agent rebuild a paper’s experiment from its text alone.</p>
+      <dl class="facts">
+        <div><dt>Team</dt><dd>Elena Bai and Valerie Chu (equal contribution)</dd></div>
+        <div><dt>Builds on</dt><dd>“Revibing Code from Papers” (Adar et al.)</dd></div>
+        <div><dt>Papers tested</dt><dd>Webson &amp; Pavlick, Krakauer, Shaikh et al.</dd></div>
+        <div><dt>Agent</dt><dd>Claude Code</dd></div>
+      </dl>
+      <p class="cta">
+        <a class="button" href="https://valerieychu.github.io/revibe-framework/" target="_blank" rel="noopener">Open the interactive guide ↗</a>
+        <a class="button ghost" href="https://github.com/valerieychu/revibe-framework" target="_blank" rel="noopener">GitHub repo ↗</a>
+      </p>
+    </header>
+
+    <figure class="wide-fig">
+      <img src="protocol.png" alt="Flow diagram of the Mad Libs protocol: prepare and redact the paper, write a frozen rubric, build, debug and complete with the agent, grade, run two aided rounds, then a held-out test">
+      <figcaption>The Mad Libs protocol. Each condition runs the whole flow in its own fresh agent session. The agent only ever sees results through the graded rubric in the aided rounds.</figcaption>
+    </figure>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Many papers never publish their code. Even when they do, it often stops running as libraries change. Anyone who wants to check or build on a result has to rebuild it from scratch, with little to go on.</p>
+      <p>Coding agents offer a partial fix. Adar et al. call it <strong>revibing</strong>: an agent recreates a paper's main artifact from a series of prompts. But that work targets <em>systems</em> papers. Many HCI and AI papers contribute a <em>finding</em>: a figure or table that follows from an experiment or a computational model. We asked how to revibe those.</p>
+    </section>
+
+    <section>
+      <h2>What we built</h2>
+      <p>Mad Libs adapts the revibing protocol for findings papers and adds two safeguards:</p>
+      <div class="trio">
+        <div class="card"><h3>Hide the answer</h3><p class="caption">The exact numbers we want to reproduce are removed from the paper and blocked from the building agent, so it has to compute them rather than copy them.</p></div>
+        <div class="card"><h3>Separate the sessions</h3><p class="caption">One session reads the full paper and writes a grading rubric, which is frozen. Separate fresh sessions do the building, so the builder never sees the rubric or the results.</p></div>
+        <div class="card"><h3>A fill-in-the-blank guide</h3><p class="caption">The interactive website walks a researcher through every step. You fill in a short form once, and it writes each prompt for the agent, hence “Mad Libs”.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Two questions</h2>
+      <ol class="plain">
+        <li>Does access to the authors' code affect an agent's ability to reproduce a result? If so, how?</li>
+        <li>How far does the protocol generalize to different kinds of findings papers?</li>
+      </ol>
+      <p>To test them we picked two papers at opposite ends of a spectrum. <strong>Webson &amp; Pavlick</strong> is an empirical LLM experiment, and its authors released their code, so we could compare an agent with the code (condition A) against one with only the paper (condition B). <strong>Krakauer</strong> is a theoretical model built on coupled differential equations, with no code released. A third paper, Shaikh et al., acted as a stress test.</p>
+    </section>
+
+    <section>
+      <h2>What we found</h2>
+      <div class="stats">
+        <div><span class="num">0.92 → 0.98</span><span>Webson revibeability, unaided then aided, <em>identical</em> with and without the authors' code</span></div>
+        <div><span class="num">27 / 27</span><span>zero-shot accuracies identical between conditions; 25 matched the paper to four decimals</span></div>
+        <div><span class="num">28 / 28</span><span>Krakauer rubric tests passed on the agent's first version, from a paper with its results redacted</span></div>
+        <div><span class="num">160 / 160</span><span>points matched an independent reference in a held-out test the paper never reported</span></div>
+      </div>
+      <figure class="wide-fig">
+        <img src="revibeability.png" alt="Dot plot of revibeability scores for each condition and round" loading="lazy">
+        <figcaption>Revibeability = (2 × full + 1 × partial) / (2 × all tests). Code access did not change how well the agent reproduced the result.</figcaption>
+      </figure>
+      <p><strong>Code access made little difference.</strong> What limited reproduction was the paper itself: how clearly it was written and how much it disclosed. A paper's reproducibility seems to depend less on whether its code is released than on what its text makes explicit.</p>
+      <p>Code mattered most when the paper fell short. On the Shaikh et al. paper, the agent with the repo knew details the text left out, like passing the full conversation history to a classifier.</p>
+    </section>
+
+    <section>
+      <h2>Same figure, rebuilt from text</h2>
+      <p>For Krakauer's paper, the agent saw the paper with 13 key numbers replaced by placeholders. From the equations alone, its first version produced this reproduction (bottom) of the published figure (top).</p>
+      <figure class="wide-fig">
+        <img src="krakauer-figure.png" alt="Krakauer's Figure 1 as published, above the same figure reproduced by the agent from the redacted paper" loading="lazy">
+        <figcaption>Krakauer's Figure 1: published (top) and reproduced by the paper-only agent (bottom).</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>A detail hiding in an appendix</h2>
+      <p>The agent also flagged something we hadn't expected. Webson &amp; Pavlick leave out the end-of-sequence (EOS) token in their zero-shot runs, a choice recorded only in an appendix. Because the agent has to make every setting explicit in code, it surfaced that choice. When we added the EOS token, accuracy went up on both prompts we tried.</p>
+      <figure class="wide-fig narrow">
+        <img src="eos-token.png" alt="Accuracy with and without the end-of-sequence token on two prompts; adding the token raises accuracy for both" loading="lazy">
+        <figcaption>Adding the EOS token raised accuracy on both instructive prompts. Only the no-EOS values match the paper.</figcaption>
+      </figure>
+      <p>The takeaway: a revibe can double as a <strong>pre-publication check</strong>. It shows authors and reviewers where a paper quietly relies on choices a reader would have to guess.</p>
+    </section>
+
+    <section>
+      <h2>Limits and what's next</h2>
+      <p>Our evidence comes from three papers and a single agent run per condition, so the identical scores for A and B might not hold on a rerun. We also left the target figures visible to the agent, which leaves a small chance of copying from the plots. The held-out test was our check against that. Standardizing the process is hard, too, because findings papers come in so many forms and a revibe still needs many researcher-in-the-loop decisions.</p>
+      <p>Next, we want to run the protocol on more papers and log <em>why</em> each failing test fails (data extraction, ambiguous methods, or agent error), so the record becomes a survey of what blocks reproduction. We also want to compare other agents and models.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Elena Yuran Bai</p>
+  </footer>
+
+  <script src="../../script.js"></script>
+  <script src="../../toc.js"></script>
+</body>
+</html>

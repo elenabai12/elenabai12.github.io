@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elena Yuran Bai</title>
+<meta name="description" content="Elena Yuran Bai, HCI researcher. How people think, learn and create alongside AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0c0d0f; --fg:#eceef1; --muted:#8d929b; --line:rgba(255,255,255,.1); --soft:rgba(255,255,255,.04); --serif:Fraunces,"Iowan Old Style",Georgia,serif; --sans:Inter,system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:radial-gradient(ellipse at 50% 46%, #1b1d21 0%, #0f1013 58%, #08090a 100%); color:var(--fg); font-family:var(--sans); overflow:hidden; }
+  #stars { position:fixed; inset:0; pointer-events:none; }
+  .star { position:absolute; border-radius:50%; background:#fff; animation:tw 5s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity:.15; } }
+
+  header { position:fixed; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.8rem; z-index:20; }
+  .logo { white-space:nowrap; font-family:var(--serif); font-size:1.05rem; color:var(--fg); background:none; border:0; cursor:pointer; letter-spacing:.01em; }
+  nav { display:flex; gap:1.3rem; font-size:.84rem; }
+  nav a { color:var(--muted); cursor:pointer; padding:.2rem 0; border-bottom:1px solid transparent; transition:color .2s, border-color .2s, opacity .5s; display:flex; align-items:center; gap:.45rem; }
+  nav a i { width:8px; height:8px; border-radius:50%; background:var(--c); }
+  nav a:hover, nav a.on { color:var(--fg); border-color:#cfd3da; }
+  body:not(.open) nav a:not(.contact) { opacity:0; pointer-events:none; }
+
+  /* ---------- solar system ---------- */
+  #home { position:fixed; inset:0; display:grid; place-items:center; transition:opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  body.open #home { opacity:0; transform:scale(.5); pointer-events:none; }
+  .system { --pk:1.12; --S:min(96vmin,860px); width:var(--S); height:var(--S); position:relative; }
+  .orbit { position:absolute; left:50%; top:50%; border:1px solid var(--line); border-radius:50%; transform:translate(-50%,-50%); }
+  .arm { position:absolute; left:50%; top:50%; width:0; height:0; animation:spin var(--t) linear var(--dl) infinite; }
+  .at { position:absolute; left:calc(var(--r) * -1); top:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes unspin { from { transform:translate(-50%,-50%) rotate(0); } to { transform:translate(-50%,-50%) rotate(-360deg); } }
+  @keyframes roll { to { background-position-x:200%; } }
+
+  .planet { position:absolute; width:var(--d); height:var(--d); border:0; padding:0; border-radius:50%; background:none; cursor:pointer; animation:unspin var(--t) linear var(--dl) infinite; transition:scale .35s; color:inherit; filter:drop-shadow(0 0 14px var(--glow)); }
+  .planet:hover { scale:1.15; cursor:pointer; }
+  .planet:hover .tex, .planet:hover .shade { filter:brightness(1.12); }
+  .system:has(.planet:hover) .arm, .system:has(.planet:hover) .planet, .system:has(.planet:hover) .shade { animation-play-state:paused; }
+  .tex { position:absolute; inset:0; border-radius:50%; background-size:200% 100%; background-repeat:repeat-x; animation:roll var(--spin,50s) linear infinite; }
+  .shade { position:absolute; inset:0; border-radius:50%; animation:spin var(--t) linear var(--dl) infinite;
+    background:
+      radial-gradient(ellipse 34% 30% at 76% 38%, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 52%, rgba(2,3,5,.42) 84%, rgba(2,3,5,.7) 100%),
+      radial-gradient(circle at 84% 50%, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 36%, rgba(4,5,7,.6) 68%, rgba(4,5,7,.95) 100%);
+    box-shadow:inset 8px 0 14px -8px rgba(255,255,255,.16), inset -12px 0 18px -6px rgba(0,0,0,.5); }
+  .shade::after { content:""; position:absolute; inset:0; border-radius:50%; mix-blend-mode:overlay; opacity:.32;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+  .tex { filter:contrast(1.15) saturate(1.08); }
+  .tex, .shade { -webkit-mask:radial-gradient(circle closest-side, #000 93%, rgba(0,0,0,.6) 97.5%, transparent 100%); mask:radial-gradient(circle closest-side, #000 93%, rgba(0,0,0,.6) 97.5%, transparent 100%); }
+  .sun { z-index:6; } .hello { text-shadow:0 1px 12px #000, 0 0 3px #000; }
+  .lab { position:absolute; left:50%; top:calc(100% + 9px); transform:translateX(-50%); white-space:nowrap; text-align:center; font-family:var(--serif); font-size:1rem; color:var(--fg); text-shadow:0 1px 10px #000; pointer-events:none; }
+  .lab small { display:none; font-family:var(--sans); font-size:.7rem; color:var(--muted); margin-top:.1rem; opacity:0; transition:opacity .3s; letter-spacing:.02em; }
+  .planet:hover .lab small, .moon:hover .lab small { opacity:1; }
+  .ring { position:absolute; left:50%; top:50%; width:200%; height:50%; transform:translate(-50%,-50%) rotate(-16deg); background:conic-gradient(#d9c98c,#c49a6a,#e5ddc8,#9fb68a,#a995c7,#d9c98c); -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px), #000 calc(100% - 1px), transparent 100%); mask:radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px), #000 calc(100% - 1px), transparent 100%); pointer-events:none; opacity:.8; }
+  .moonarm { position:absolute; left:50%; top:50%; width:0; height:0; animation:spin var(--mt,12s) linear infinite; }
+  .moon { position:absolute; left:calc(var(--d) * -.78); top:0; width:calc(var(--d) * .26); height:calc(var(--d) * .26);  border-radius:50%; border:0; padding:0; cursor:pointer; margin:calc(var(--d) * -.13) 0 0 calc(var(--d) * -.13); background:radial-gradient(circle at 70% 40%, #f4f4f1 0, #bdbfc2 45%, #55585d 100%); box-shadow:0 0 10px rgba(255,255,255,.18); animation:spin var(--mt,12s) linear infinite reverse; }
+  .moon .lab { top:calc(100% + 5px); font-size:.78rem; }
+  .moon:hover { scale:1.4; }
+
+  .sun { position:absolute; left:50%; top:50%; width:22%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; }
+  .sun::before { content:""; position:absolute; inset:-38%; border-radius:50%; background:radial-gradient(circle, rgba(255,246,228,.34) 0%, rgba(255,246,228,.1) 40%, transparent 68%); animation:breathe 7s ease-in-out infinite; }
+  .sun::after { content:""; position:absolute; inset:-7%; border-radius:50%; border:1px solid rgba(255,246,228,.55); box-shadow:0 0 36px rgba(255,246,228,.35), inset 0 0 26px rgba(255,246,228,.22); }
+  @keyframes breathe { 50% { transform:scale(1.07); opacity:.75; } }
+  .photo { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#222; }
+  .photo img { position:absolute; max-width:none; }
+  .hello { position:absolute; left:50%; top:calc(100% + 24px); transform:translateX(-50%); text-align:center; width:36rem; max-width:90vw; pointer-events:none; }
+  .hello h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.25rem,2.5vmin,1.8rem); }
+  .hello p { color:var(--muted); font-size:clamp(.76rem,1.6vmin,.92rem); margin-top:.25rem; }
+
+  /* ---------- views ---------- */
+  .view { position:fixed; inset:0; overflow:auto; opacity:0; pointer-events:none; transform:scale(1.05); transition:opacity .6s, transform .8s cubic-bezier(.2,.7,.2,1); z-index:10; background:radial-gradient(ellipse at 88% -5%, var(--glow, rgba(255,255,255,.08)), transparent 52%), rgba(11,12,14,.96); }
+  .view.show { opacity:1; pointer-events:auto; transform:none; }
+  .inner { max-width:1060px; margin:0 auto; padding:5.5rem 2rem 4rem; }
+  .eyebrow { display:flex; align-items:center; gap:.6rem; color:var(--muted); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; }
+  .eyebrow i { width:12px; height:12px; border-radius:50%; background:var(--pc); box-shadow:0 0 12px var(--pc); }
+  .view h2 { font-family:var(--serif); font-weight:600; font-size:clamp(2.1rem,5vw,3.3rem); margin:.5rem 0 .9rem; line-height:1.08; }
+  .lead { max-width:38rem; color:var(--muted); font-size:1.05rem; line-height:1.6; margin-bottom:2.6rem; }
+  .item { display:grid; grid-template-columns:1.25fr 1fr; gap:2.2rem; align-items:center; padding:2.2rem 0; border-top:1px solid var(--line); }
+  .item.flip { grid-template-columns:1fr 1.25fr; } .item.flip .pic { order:2; }
+  .item.big { grid-template-columns:1fr; gap:1.4rem; }
+  .pic { display:block; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#15171a; transition:transform .4s, border-color .3s; }
+  .pic:hover { transform:translateY(-4px); border-color:rgba(255,255,255,.3); }
+  .pic img { display:block; width:100%; height:auto; }
+  .pic.contain { background:#f4f5f6; padding:1rem; } .pic.contain img { max-height:300px; object-fit:contain; margin:0 auto; }
+  .kicker { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .item h3 { font-family:var(--serif); font-size:1.6rem; margin:.35rem 0 .6rem; line-height:1.15; }
+  .item.first h3 { font-size:2.1rem; }
+  .item p { color:#b8bcc4; line-height:1.6; font-size:.97rem; }
+  .links { margin-top:1rem; display:flex; gap:1.1rem; flex-wrap:wrap; font-size:.9rem; }
+  .links a { color:var(--fg); border-bottom:1px solid rgba(255,255,255,.35); text-decoration:none; padding-bottom:1px; }
+  .links a:hover { border-color:#fff; }
+  .strip { display:flex; gap:1rem; align-items:flex-end; justify-content:space-between; padding:1.6rem 1rem; border:1px solid var(--line); border-radius:18px; background:radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.07), transparent 70%); overflow:hidden; }
+  .strip img { height:150px; width:auto; filter:drop-shadow(0 10px 12px rgba(0,0,0,.55)); transition:transform .4s; }
+  .strip img:nth-child(odd) { transform:rotate(-4deg); } .strip img:nth-child(even) { transform:rotate(3deg) translateY(-6px); }
+  .strip img:hover { transform:translateY(-10px) rotate(0); }
+  .tags { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 2rem; padding:0; list-style:none; }
+  .tags li { padding:.3rem .8rem; border:1px solid var(--line); border-radius:999px; font-size:.82rem; color:#b8bcc4; }
+  .yr { font-family:var(--sans); font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; vertical-align:middle; }
+  @media (max-width:820px){ .item,.item.flip{grid-template-columns:1fr;} .item.flip .pic{order:0;} }
+  .binary .pair { position:absolute; inset:0; animation:spin 22s linear infinite; }
+  .twinball { position:absolute; width:50%; height:50%; border-radius:50%; overflow:hidden; top:25%; }
+  .twinball.a { left:-6%; } .twinball.b { right:-6%; }
+  .twinball .tex { animation-duration:45s; }
+  .mrow { display:grid; grid-template-columns:1.2fr 1fr; gap:2.4rem; align-items:center; padding:2.2rem 0; border-top:1px solid var(--line); color:inherit; text-decoration:none; }
+  .mrow.flip { grid-template-columns:1fr 1.2fr; } .mrow.flip .frame { order:2; }
+  .mrow .frame { aspect-ratio:16/10; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#15171a; transition:transform .4s, border-color .3s; }
+  .mrow .frame img { display:block; width:100%; height:100%; object-fit:cover; }
+  .mrow:hover .frame { transform:translateY(-4px); border-color:rgba(255,255,255,.3); }
+  .mrow .strip2 { display:grid; grid-template-columns:1fr 1fr; align-items:center; justify-items:center; padding:1rem 1.2rem; background:radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.09), transparent 70%), #15171a; }
+  .mrow .strip2 img { width:auto; height:auto; max-width:78%; max-height:128px; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(0,0,0,.55)); }
+  .mrow .strip2 img:nth-child(odd) { transform:rotate(-4deg); } .mrow .strip2 img:nth-child(even) { transform:rotate(3deg) translateY(-6px); }
+  .mrow .frame.float { display:grid; place-items:center; background:radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.08), transparent 70%), #15171a; }
+  .mrow .frame.float .shw { width:84%; filter:drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform:rotate(-1.5deg); transition:transform .4s; }
+  .mrow:hover .frame.float .shw { transform:rotate(0); }
+  .mrow .frame.float img { width:100%; height:auto; clip-path:polygon(0.8% 4.1%, 97.7% 0.7%, 99.2% 95.7%, 2.3% 99.3%); }
+  .mrow h3 { font-family:var(--serif); font-size:2rem; margin:.7rem 0 .7rem; line-height:1.12; }
+  .mrow p { color:#b8bcc4; line-height:1.6; }
+  .mrow .go { display:inline-block; margin-top:1rem; border-bottom:1px solid rgba(255,255,255,.35); }
+  @media (max-width:820px){ .mrow,.mrow.flip{grid-template-columns:1fr;} .mrow.flip .frame{order:0;} }
+  .story { max-width:41rem; padding-top:1rem; }
+  .story .para { font-family:var(--serif); font-size:1.28rem; line-height:1.7; color:#d9dce1; margin-bottom:1.5rem; }
+  .para .hl { font-style:normal; font-weight:600; color:#fff; background:linear-gradient(transparent 62%, rgba(169,187,170,.38) 62%); padding:0 .1em; border-radius:2px; }
+  .story .bq { font-family:var(--serif); font-weight:600; font-size:clamp(1.8rem,3.6vw,2.5rem); line-height:1.2; margin:2.4rem 0 3rem; color:#fff; padding-left:1.3rem; border-left:2px solid #a9bbaa; }
+  .story .tags { margin:-1.4rem 0 3rem; }
+  .story .now { line-height:1.6; color:#d7dae0; margin:0 0 2.2rem; }
+  .story .now b { color:#a9bbaa; font-weight:600; margin-right:.5rem; }
+  .langs { display:flex; flex-wrap:wrap; gap:.4rem; margin:2.2rem 0 0 1.6rem; }
+  .langs span { position:relative; padding:.35rem .65rem; border:1px solid var(--line); border-radius:999px; font-size:.82rem; color:#b8bcc4; transition:color .2s, border-color .2s, background .2s; cursor:default; }
+  .langs span:hover { color:#fff; border-color:rgba(169,187,170,.7); background:rgba(169,187,170,.1); }
+  .langs span::after { content:attr(data-l); position:absolute; left:50%; top:calc(100% + .4rem); transform:translateX(-50%); font-size:.72rem; color:#a9bbaa; opacity:0; pointer-events:none; transition:opacity .2s; white-space:nowrap; }
+  .langs span:hover::after { opacity:1; }
+  #about .inner { display:grid; grid-template-columns:minmax(0,41rem) minmax(0,19rem); gap:4.5rem; align-items:start; }
+  .edu { position:relative; margin-top:1.6rem; padding-left:1.6rem; border-left:1px solid var(--line); }
+  .edu .er { position:relative; padding:.2rem 0 1.7rem; outline:none; cursor:default; }
+  .edu .er:last-child { padding-bottom:0; }
+  .edu .er::before { content:""; position:absolute; left:calc(-1.6rem - 4px); top:.6rem; width:7px; height:7px; border-radius:50%; background:#5d636c; transition:background .25s, box-shadow .25s; }
+  .edu .er:hover::before, .edu .er:focus::before { background:#a9bbaa; box-shadow:0 0 10px #a9bbaa; }
+  .edu .eh b { display:block; font-family:var(--serif); font-size:1.15rem; color:#fff; font-weight:600; margin-bottom:.2rem; }
+  .edu .eh span { display:block; color:var(--muted); font-size:.85rem; line-height:1.5; }
+  .edu .er p { margin:0; font-size:.82rem; line-height:1.6; color:#c3c8d0; max-height:0; opacity:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease, margin .3s ease; }
+  .edu .er:hover p, .edu .er:focus p { max-height:12rem; opacity:1; margin-top:.7rem; padding:.7rem .9rem; background:rgba(255,255,255,.05); border-radius:10px; }
+  @media (max-width:980px){ #about .inner { display:block; } .edu { margin:2.4rem 0 0; } .edu .er p { max-height:none; opacity:1; margin-top:.6rem; } }
+  .story .langline { border-top:0 !important; padding-top:0 !important; }
+  .story .langline { color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:1.2rem; }
+  .yr { font-family:var(--sans); font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; vertical-align:middle; }
+  .para .hl { font-style:normal; font-weight:600; color:#fff; background:linear-gradient(transparent 62%, rgba(169,187,170,.38) 62%); padding:0 .1em; border-radius:2px; }
+  .copymail { font:inherit; font-size:inherit; color:var(--fg); background:none; border:0; border-bottom:1px solid rgba(255,255,255,.35); padding:0 0 .1rem; cursor:pointer; transition:border-color .2s, color .2s; }
+  .copymail:hover { border-color:#fff; }
+  .copymail.done { color:#a9bbaa; border-color:#a9bbaa; }
+  .greet { transition:opacity .25s, transform .25s; cursor:default; display:inline-block; }
+  .greet.swap { opacity:0; transform:translateY(6px); }
+  .note { margin-top:2.5rem; color:#6c717a; font-size:.78rem; }
+
+  /* ---------- phones ---------- */
+  @media (max-width:640px){
+    header { padding:.7rem 1rem .5rem; flex-wrap:wrap; row-gap:.35rem; }
+    body.open header { background:linear-gradient(#0b0c0e 72%, rgba(11,12,14,0)); }
+    .logo { font-size:.95rem; }
+    nav { width:100%; justify-content:space-between; gap:.4rem; font-size:.78rem; }
+    body:not(.open) nav { justify-content:flex-end; }
+    nav a { white-space:nowrap; } nav a i { display:none; }
+    .system { --S:min(88vw,92vh); --pk:1.4; }
+    .hello { width:min(86vw,19rem); left:50%; transform:translateX(-50%); }
+    .hello h1 { font-size:1.4rem; }
+    .hello p { font-size:.74rem; line-height:1.35; white-space:normal; }
+    .lab { font-size:.82rem; }
+    .inner { padding:6.2rem 1.2rem 3rem; }
+    .view h2 { font-size:clamp(1.8rem,9vw,2.4rem); }
+    .story .para { font-size:1.08rem; }
+    .story .bq { font-size:1.45rem; }
+    .item h3, .item.first h3 { font-size:1.55rem; }
+    .mrow h3 { font-size:1.6rem; }
+    .mrow .frame.strip2 { aspect-ratio:auto; padding:1rem; }
+    .mrow .strip2 img { max-height:105px; }
+    .toc { display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<header>
+  <button class="logo" data-go="home">Elena Yuran Bai</button>
+  <nav>
+    <a data-go="projects" style="--c:#aab4c3"><i></i>Projects</a>
+    <a data-go="writing" style="--c:#e6e1d3"><i></i>Writing</a>
+    <a data-go="making" style="--c:#b9a9cc"><i></i>Art and Making</a>
+    <a data-go="about" style="--c:#a9bbaa"><i></i>About</a>
+    <a data-go="contact" class="contact" style="--c:#fff"><i></i>Contact</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="system">
+    <div class="orbit" style="width:42%;height:42%"></div>
+    <div class="orbit" style="width:66%;height:66%"></div>
+    <div class="orbit" style="width:92%;height:92%"></div>
+
+    <div class="sun">
+      <div class="photo"><img id="sunimg" src="images/elena.jpg" alt="Elena standing in a grassy field with tall evergreens behind"></div>
+      <div class="hello"><h1>Elena</h1><p>HCI researcher · how people think, learn and create alongside AI</p></div>
+    </div>
+    <!-- planets are generated by JS from this list -->
+    <div id="bodies"></div>
+  </div>
+</main>
+
+<!-- ============ PROJECTS ============ -->
+<section class="view" id="projects" style="--pc:#aab4c3; --glow:rgba(170,180,195,.14)"><div class="inner">
+  <h2>Systems I've built and studied</h2>
+  
+
+  <div class="item first">
+    <a class="pic contain" href="projects/madlibs/index.html"><img src="projects/madlibs/protocol.png" alt="The Mad Libs protocol diagram"></a>
+    <div><h3>Mad Libs: revibing findings papers <span class="yr">2026</span></h3>
+      <p>A protocol for having a coding agent rebuild a paper's experiment from its text alone.</p>
+      <div class="links"><a href="projects/madlibs/index.html">Case study</a><a href="https://valerieychu.github.io/revibe-framework/">Interactive guide ↗</a></div></div>
+  </div>
+  <div class="item flip">
+    <a class="pic" href="projects/throughline/index.html"><img src="projects/throughline/poster.jpg" alt="ThroughLine tutor and its mental-model sidebar"></a>
+    <div><h3>ThroughLine <span class="yr">2026</span></h3>
+      <p>An AI tutor that helps you build a mental model while you learn.</p>
+      <div class="links"><a href="projects/throughline/index.html">Case study + demo</a><a href="https://github.com/elenabai12/throughline">GitHub ↗</a></div></div>
+  </div>
+  <div class="item">
+    <a class="pic" href="projects/cofocus/index.html"><img src="projects/cofocus/town-square.jpg" alt="The CoFocus town square"></a>
+    <div><h3>CoFocus <span class="yr">2026</span></h3>
+      <p>A focus app where friends build a little town together.</p>
+      <div class="links"><a href="projects/cofocus/index.html">Case study + demos</a><a href="https://hci-cofocus-76dc8.web.app/login">Live app ↗</a></div></div>
+  </div>
+</div></section>
+
+<!-- ============ WRITING ============ -->
+<section class="view" id="writing" style="--pc:#e6e1d3; --glow:rgba(230,225,211,.12)"><div class="inner">
+  <h2>On machines, creativity and mind</h2>
+  <p class="lead">I am fascinated by the concept of machine creativity, if there is one. Here are two articles I wrote in 2025 that discuss creativity manifested in intelligent bodies, both human and robots, from a neuroscience and philosophical standpoint.</p>
+  <div class="item first">
+    <a class="pic" href="https://greymatterscu.wixsite.com/website/post/ai-davinci"><img src="writing/ai-davinci.jpg" alt="Ai-Da, a humanoid robot artist, painting her own portrait"></a>
+    <div><h3>AI-DaVinci <span class="yr">2025</span></h3>
+      <p>An essay on consciousness and creativity in AI-generated art, through the case of Ai-Da, a humanoid robot artist. Cover feature of Issue 9 of GreyMatters Journal, 2025.</p>
+      <div class="links"><a href="https://greymatterscu.wixsite.com/website/post/ai-davinci">Read on GreyMatters ↗</a></div></div>
+  </div>
+  <div class="item flip">
+    <a class="pic" href="writing/reimagining-machine-creativity.html"><img src="writing/reimagining-machine-creativity.svg" alt="Probabilistic choice versus experiential choice"></a>
+    <div><h3>Reimagining Machine Creativity <span class="yr">2025</span></h3>
+      <p>We should stop judging AI creativity by human standards and build frameworks that evaluate machines on their own terms. Written for Cognitive Science and Philosophy, May 2025.</p>
+      <div class="links"><a href="writing/reimagining-machine-creativity.html">Read the paper</a></div></div>
+  </div>
+</div></section>
+
+<!-- ============ ART AND MAKING ============ -->
+<section class="view" id="making" style="--pc:#b9a9cc; --glow:rgba(185,169,204,.14)"><div class="inner">
+  <h2>Art and Making</h2>
+  <p class="lead">Digital tools have made it easier to create, but I am more and more fond of making things by hand, from scratch.</p>
+
+  <a class="mrow" href="crochet/index.html">
+    <div class="frame strip2"><img src="images/crochet/cut/IMG_3479.png" alt="Crocheted sun"><img src="images/crochet/cut/IMG_3481.png" alt="Shell stitch swatch"><img src="images/crochet/cut/IMG_3477.png" alt="Heart charm"><img src="images/crochet/cut/IMG_3482.png" alt="Three-color hat"></div>
+    <div class="txt">
+      <h3>Crochet</h3>
+      <p>Stitches as building blocks, much like code. Hover over a piece to watch it built as pseudo-code.</p>
+      <span class="go">See the stitches →</span>
+    </div>
+  </a>
+  <a class="mrow flip" href="projects/alignment-fall/index.html">
+    <div class="frame"><img src="images/justice-harmonizer.jpg" alt="The Justice Harmonizer, a woman in a blue uniform with the letters JH, looking over a rain-wet futuristic city"></div>
+    <div class="txt">
+      <h3>AI film and world-building</h3>
+      <p>A speculative world and a conceptual film made entirely with AI, about governance quietly handed to a machine. December 2025.</p>
+      <span class="go">Enter the world →</span>
+    </div>
+  </a>
+  <a class="mrow" href="https://elenabai12.github.io/postcard-studio/">
+    <div class="frame float"><div class="shw"><img src="images/postcard-card.png" alt="A pink-bordered postcard with a hand-drawn house, a stamp and a short note"></div></div>
+    <div class="txt">
+      <h3>Interactive tool</h3>
+      <p>Little Postcard Studio: turn a favorite photo and a few words into a keepsake postcard, right in your browser.</p>
+      <span class="go">Try it ↗</span>
+    </div>
+  </a>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="about" style="--pc:#a9bbaa; --glow:rgba(169,187,170,.14)"><div class="inner">
+  <div class="story">
+    <p class="para">I began in France, at Sciences Po, and finished at Columbia University through their dual degree program, so I'm trained in both economics and society and in cognitive science. Economics gave me ways to think about how people make decisions under uncertainty, cognitive science gave me ways to think about how minds work. Now, I am pursuing a master's in computer science at UCLA, specializing in <em class="hl">Human-Computer Interaction</em> and <em class="hl">AI</em>. What keeps pulling me back, across all three domains, is how people learn and create, especially at the meta level.</p>
+    <p class="para">I come to <em class="hl">human-computer interaction</em> from cognitive science, so I'm most interested in the meta-level processing that shapes our thinking and behavior when we interact with artificially intelligent entities. How do they change the way we reason? And how can we design them so people come away learning more, not less?</p>
+    <p class="bq">How can we design AI systems that better facilitate learning?</p>
+    <ul class="tags"><li>Human-AI interaction</li><li>AI for learning</li><li>AI for science</li><li>AI for creativity</li></ul>
+    <p class="now"><b>Currently</b> researching AI for science.</p>
+  </div>
+  <div class="side">
+  <aside class="edu" aria-label="Education">
+    <div class="er" tabindex="0"><div class="eh"><b>UCLA</b><span>M.S. Computer Science<br>expected June 2028</span></div><p>Communication with Computers · Agentic Learning</p></div>
+    <div class="er" tabindex="0"><div class="eh"><b>Columbia University</b><span>B.A. Cognitive Science, HCI with an AI focus<br>2026 · Summa Cum Laude</span></div><p>Natural Language Processing · Artificial Intelligence · Human-Computer Interaction · Modal Logic · Symbolic Logic · Linear Algebra and Probability · Calculus IV · Cognitive Philosophy · Linguistics</p></div>
+    <div class="er" tabindex="0"><div class="eh"><b>Sciences Po Paris</b><span>B.A. Economics and Society<br>Minor in International Trade and Finance<br>2024 · Cum Laude</span></div><p>Quantitative Methods in Social Science · Microeconomics · Behavioral Economics</p></div>
+  </aside>
+  <div class="langs" aria-label="Languages"><span data-l="native">中文</span><span data-l="C2">English</span><span data-l="C1">Français</span><span data-l="A1">日本語</span></div>
+  </div>
+</div></section>
+
+<section class="view" id="contact" style="--pc:#fff"><div class="inner">
+  <h2 id="greet" class="greet">Hiya!</h2>
+  <p class="lead">Happy to connect and discuss about research, collaborations, and more!</p>
+  <div class="links" style="font-size:1.1rem"><button type="button" id="copymail" class="copymail" aria-live="polite">Email</button><a href="https://github.com/elenabai12">GitHub</a><a href="https://www.linkedin.com/in/elena-bai-3a225a329">LinkedIn</a></div>
+</div></section>
+
+<script>
+  // ----- stars
+  var st=document.getElementById('stars');
+  for(var i=0;i<120;i++){var s=document.createElement('span');s.className='star';var z=Math.random()*1.8+.5;s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.2+Math.random()*.5)+';animation-delay:'+(-Math.random()*5)+'s;animation-duration:'+(3+Math.random()*5)+'s';st.appendChild(s);}
+
+  // ----- surface textures (SVG noise, tinted between two colours)
+  function rgb(h){var n=parseInt(h.slice(1),16);return [(n>>16)/255,((n>>8)&255)/255,(n&255)/255];}
+  function texture(c1,c2,fx,fy,seed,contrast){
+    var a=rgb(c1),b=rgb(c2),k=contrast||2.4;
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="'+fx+' '+fy+'" numOctaves="5" seed="'+seed+'" stitchTiles="stitch"/><feComponentTransfer><feFuncR type="linear" slope="'+k+'" intercept="'+(-(k-1)/2)+'"/></feComponentTransfer><feColorMatrix type="matrix" values="'+(b[0]-a[0])+' 0 0 0 '+a[0]+' '+(b[1]-a[1])+' 0 0 0 '+a[1]+' '+(b[2]-a[2])+' 0 0 0 '+a[2]+' 0 0 0 0 1"/></filter><rect width="480" height="240" filter="url(#f)"/></svg>';
+    return "url('data:image/svg+xml;utf8,"+encodeURIComponent(svg)+"')";
+  }
+
+  // ----- bodies: name, view, orbit radius (fraction of S), size, period, phase, colours, texture, glow
+  var BODIES=[
+    {n:'Projects',v:'projects',sub:'Mad Libs, ThroughLine, CoFocus',r:.21,d:.088,t:70, ph:.05,c:['#2f3640','#aeb9c9'],fx:.012,fy:.03,seed:3,spin:70,glow:'rgba(170,180,195,.35)'},
+    {n:'Writing',v:'writing',sub:'AI-DaVinci, machine creativity',r:.33,d:.098,t:105,ph:.62,c:['#7c776c','#ece6d6'],fx:.003,fy:.075,seed:8,spin:90,glow:'rgba(230,225,211,.3)'},
+    {n:'About',v:'about',sub:'research, education, languages',r:.33,d:.09,t:105,ph:.12,c:['#364038','#b0c2b1'],fx:.01,fy:.025,seed:5,spin:75,glow:'rgba(169,187,170,.32)'},
+    {n:'Art and Making',v:'making',sub:'by machine, by hand',r:.46,d:.15,t:150,ph:.40,binary:true,glow:'rgba(185,169,204,.3)',
+      A:{c:['#1f2d33','#86a9b1'],fx:.006,fy:.05,seed:21},B:{c:['#473f55','#bfaed3'],fx:.01,fy:.02,seed:14}}
+  ];
+  var box=document.getElementById('bodies');
+  BODIES.forEach(function(b){
+    var dl=(-b.t*b.ph)+'s';
+    var arm=document.createElement('div');arm.className='arm';
+    arm.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';
+    if(b.binary){
+      var arm2=document.createElement('div');arm2.className='arm';
+      arm2.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';
+      function ball(k,cls,ring){return '<span class="twinball '+cls+'"><span class="tex" style="background-image:'+texture(k.c[0],k.c[1],k.fx,k.fy,k.seed)+';--spin:50s"></span><span class="shade" style="--t:'+b.t+'s;--dl:'+dl+'"></span></span>';}
+      arm2.innerHTML='<div class="at"><button class="planet binary" data-go="'+b.v+'" style="--d:calc(var(--S) * '+b.d+' * var(--pk));--t:'+b.t+'s;--dl:'+dl+';--glow:'+b.glow+';width:var(--d);height:var(--d)"><span class="pair">'+ball(b.A,'a')+ball(b.B,'b')+'</span><span class="lab">'+b.n+'<small>'+b.sub+'</small></span></button></div>';
+      box.appendChild(arm2); return;
+    }
+    var h='<div class="at"><button class="planet" data-go="'+b.v+'" style="--d:calc(var(--S) * '+b.d+' * var(--pk));--t:'+b.t+'s;--dl:'+dl+';--glow:'+b.glow+';width:var(--d);height:var(--d)">'+
+      '<span class="tex" style="background-image:'+texture(b.c[0],b.c[1],b.fx,b.fy,b.seed)+';--spin:'+b.spin+'s"></span>'+
+      (b.ring?'<span class="ring"></span>':'')+
+      '<span class="shade" style="--t:'+b.t+'s;--dl:'+dl+'"></span>'+
+      '<span class="lab">'+b.n+'<small>'+b.sub+'</small></span>';
+    if(b.moon) h+='<span class="moonarm" style="--mt:'+b.moon.mt+'s"><span class="moon" data-go="'+b.moon.v+'" style="--d:calc(var(--S) * '+b.d+' * var(--pk));--mt:'+b.moon.mt+'s"><span class="lab">'+b.moon.n+'</span></span></span>';
+    h+='</button></div>';
+    arm.innerHTML=h; box.appendChild(arm);
+  });
+  // ring sits behind the shade but in front of the surface: keep the order; moon placed outside the clip
+  document.querySelectorAll('.orb').forEach(function(o){o.style.backgroundImage=texture(o.dataset.c1,o.dataset.c2,o.dataset.fx,o.dataset.fy,o.dataset.seed);});
+  // photo crop on the face
+  var img=document.getElementById('sunimg');
+  function fit(){var w=img.parentElement.clientWidth,k=3.2;img.style.width=(w*k)+'px';img.style.left=(-w*1.1)+'px';img.style.top=(-w*1.84)+'px';}
+  img.addEventListener('load',fit);fit();window.addEventListener('resize',fit);
+
+  // ----- contact greeting: changes on hover, and on its own every few seconds
+  (function(){
+    var g=document.getElementById('greet'), words=['Hiya!','你好！','Bonjour!'], k=0, t;
+    function next(){ var n; do{ n=Math.floor(Math.random()*words.length); }while(n===k); k=n; g.classList.add('swap'); setTimeout(function(){ g.textContent=words[k]; g.classList.remove('swap'); },250); }
+    g.addEventListener('mouseenter',next);
+    setInterval(function(){ if(document.getElementById('contact').classList.contains('show') && !g.matches(':hover')) next(); },3500);
+  })();
+  // ----- contact email: copy button (address is assembled here, not written in the page)
+  (function(){
+    var b=document.getElementById('copymail'); if(!b) return;
+    var parts=['elenabai12','g.ucla.edu'], t;
+    function addr(){ return parts[0]+'@'+parts[1]; }
+    function flash(msg){ b.textContent=msg; b.classList.add('done'); clearTimeout(t); t=setTimeout(function(){ b.textContent='Email'; b.classList.remove('done'); },2200); }
+    function fallback(){ window.location.href='mailto:'+addr(); }
+    b.addEventListener('click',function(){
+      var a=addr();
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(a).then(function(){flash('Copied \u2713');},fallback); }
+      else { var i=document.createElement('input'); i.value=a; i.style.cssText='position:fixed;opacity:0'; document.body.appendChild(i); i.select(); var ok=false; try{ok=document.execCommand('copy');}catch(e){} i.remove(); if(ok) flash('Copied \u2713'); else fallback(); }
+    });
+  })();
+  // ----- routing
+  function go(id){
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('show',v.id===id);if(v.id===id)v.scrollTop=0;});
+    document.body.classList.toggle('open',id!=='home');
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go===id);});
+    history.replaceState(null,'',id==='home'?location.pathname:'#'+id);
+  }
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();e.stopPropagation();go(t.dataset.go);}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')go('home');});
+  if(location.hash)go(location.hash.slice(1));
+</script>
+</body>
+</html>

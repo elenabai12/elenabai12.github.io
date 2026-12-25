@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThroughLine · Elena Yuran Bai</title>
+  <meta name="description" content="ThroughLine is an AI tutor that helps learners build a structured mental model of machine learning concepts while they ask questions. It runs locally.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="../../index.html">Elena Yuran Bai</a>
+    <nav><a href="../../index.html#projects" class="on">Projects</a><a href="../../index.html#writing">Writing</a><a href="../../index.html#making">Art and Making</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+  </header>
+
+  <main class="case">
+    <header class="case-head">
+      <p class="eyebrow">Independent project · Oct 2026 – present</p>
+      <h1>ThroughLine</h1>
+      <p class="lead">An AI tutor that helps you build a mental model while you learn.</p>
+      <dl class="facts">
+        <div><dt>Status</dt><dd>Research prototype</dd></div>
+        <div><dt>Runs</dt><dd>Locally, on your machine</dd></div>
+        <div><dt>Built with</dt><dd>Python, Ollama (Qwen3), Gradio, OpenAI Agents SDK, SQLite</dd></div>
+        <div><dt>Domain</dt><dd>Intro machine learning theory</dd></div>
+      </dl>
+      <p class="cta">
+        <a class="button" href="https://github.com/elenabai12/throughline" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="button ghost" href="#run">Run it yourself</a>
+      </p>
+    </header>
+
+    <figure class="demo">
+      <video controls muted loop playsinline preload="metadata" poster="poster.jpg">
+        <source src="demo.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>Ask a question, watch the model build.</strong> The tutor explains on the left while the sidebar fills in notation, prerequisite concepts, key formulas and a dependency graph of how they connect. Recorded on a laptop running everything locally. The waiting time (about 35 seconds for the model to respond and extract) is sped up.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Why a mental model?</h2>
+      <p>A chat tutor can give a good explanation that's gone once the conversation scrolls. What a learner needs to hold onto is the <strong>structure</strong>: what each symbol means, which ideas depend on which, and how the formulas connect.</p>
+      <p>ThroughLine makes that structure visible. After every answer it extracts a compact model of the exchange and keeps it beside the conversation, so you can see what you've built so far and where it's thin. It's my attempt at one question: <em>how can we design AI systems that better facilitate learning?</em></p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><span class="step-num">1</span><h3>Ask</h3><p>Pose a question in plain language, like “What does it mean for a hypothesis class to shatter a set?”</p></li>
+        <li><span class="step-num">2</span><h3>Explain</h3><p>A tutor agent running on a local Qwen3 model answers, with rendered math and conversation memory kept in SQLite.</p></li>
+        <li><span class="step-num">3</span><h3>Extract and check</h3><p>A second pass pulls out notations, prerequisites, formulas and the links between them as schema-validated data, which is checked for consistency, then drawn as a dependency graph.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The dependency graph</h2>
+      <p>The extractor doesn't only list concepts, it proposes how they depend on each other: this is a prerequisite for that, this formula defines that concept, this quantity estimates that one. ThroughLine draws those links as a left-to-right graph: what you need first on the left, what it builds toward on the right. Boxes are colored by role (the focus of your question, prerequisites, formulas) and every arrow is labeled and carries the model's reason on hover.</p>
+      <figure>
+        <img src="graph.png" alt="Dependency graph for the question about shattering: a Shattering Condition formula defines Shattering a Set, which is used in Hypothesis Class and Labeling Function" loading="lazy">
+        <figcaption>The graph for “What does it mean for a hypothesis class to shatter a set?”, straight from the app, from a separate run than the video, so the model's links differ. The layout is plain SVG generated in Python, with no graph library.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Designed to be checked</h2>
+      <p>Language models make confident mistakes, and a tidy sidebar can make a mistake look authoritative. So the extraction is constrained to a schema and validated, and when the relationships it proposes don't pass, the app says <em>“Conceptual relationships could not be validated”</em> instead of showing them.</p>
+      <p>I also wrote a small, fixed benchmark of ten introductory ML questions with reviewer checklists. It's a manual review aid, not an automated judge, and it makes no claim about learning gains. Passing validation shows structural consistency, not mathematical truth, so the math still needs a human or a textbook.</p>
+    </section>
+
+    <section>
+      <h2>Where it's rough</h2>
+      <p>This is a working prototype, and the graph above shows its edges. The layout is mine, but the links are proposed by a small local model, and it can get them wrong: here it draws “Shattering a Set” as used in “Hypothesis Class”, when the dependency runs the other way. Validation catches malformed links, not backwards ones. Some math in the sidebar can also fail to typeset, and responses are slow on a laptop because everything, including the extraction pass, runs locally. These are the things I'm working on next, along with a study of whether the model panel actually helps people learn.</p>
+    </section>
+
+    <section id="run">
+      <h2>Run it yourself</h2>
+      <p>It needs <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> and a recent Python. No API key, and nothing leaves your machine.</p>
+      <pre><code>git clone https://github.com/elenabai12/throughline.git &amp;&amp; cd throughline
+ollama pull qwen3:8b
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python app_canonical.py</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Elena Yuran Bai</p>
+  </footer>
+
+  <script src="../../script.js"></script>
+  <script src="../../toc.js"></script>
+</body>
+</html>

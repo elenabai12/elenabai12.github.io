@@ -1,0 +1,79 @@
+/* Crochet page */
+.cr-hero { margin: 0 0 0.5rem; }
+.yarn-chain { width: 100%; height: auto; display: block; margin: 0.5rem 0 1.5rem; overflow: visible; }
+.yarn-chain ellipse { fill: none; stroke-width: 5; transform-box: fill-box; transform-origin: center; animation: loop 10s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); opacity: 0; }
+@keyframes loop { 0% { opacity: 0; transform: scale(0.4) rotate(-25deg); } 6% { opacity: 1; transform: scale(1.08) rotate(0); } 9% { transform: scale(1); } 86% { opacity: 1; } 100% { opacity: 0; } }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; margin: 1.25rem 0; }
+@media (max-width: 800px) { .lab { grid-template-columns: 1fr; } }
+.lab-visual, .lab-code { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; }
+.lab-visual { display: flex; flex-direction: column; align-items: center; }
+#rings, #profile { width: 100%; max-width: 380px; height: auto; display: block; }
+.stitch { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(0.2); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.stitch.on { opacity: 1; transform: scale(1); }
+.lab-status { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); min-height: 1.4em; text-align: center; }
+.lab-status b { color: var(--fg); }
+.lab-code pre { margin: 0; background: transparent; border: 0; padding: 0; font-size: 0.88rem; line-height: 1.9; overflow-x: auto; }
+.lab-code code { display: block; }
+.cl { display: block; padding: 0 0.6rem; border-left: 3px solid transparent; border-radius: 4px; color: var(--muted); transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: pre; }
+.cl.on { color: var(--fg); background: color-mix(in srgb, var(--accent) 14%, transparent); border-left-color: var(--accent); }
+.cl .cm { opacity: 0.7; }
+.cl.done { color: var(--fg); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; justify-content: center; }
+.chip { font: inherit; font-size: 0.88rem; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+.chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.rule { margin-top: 0.7rem; font-size: 0.92rem; text-align: center; color: var(--muted); max-width: 30rem; }
+.rule code { color: var(--fg); }
+
+.vocab { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; margin: 1.25rem 0; }
+.vocab > div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; text-align: center; transition: transform 0.25s, border-color 0.25s; }
+.vocab > div:hover { transform: translateY(-3px); border-color: var(--accent); }
+.vocab svg { width: 76px; height: 54px; }
+.vocab b { display: block; margin-top: 0.2rem; }
+.vocab span { font-size: 0.85rem; color: var(--muted); }
+.vocab path { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.vocab .draw path { animation: stitchdraw 1.6s ease forwards; }
+@keyframes stitchdraw { to { stroke-dashoffset: 0; } }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin: 1.5rem 0; }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
+.piece { break-inside: avoid; margin: 0 0 1.1rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 0.55rem 0.55rem 0.8rem; opacity: 0; transform: translateY(18px) rotate(var(--tilt, 0deg)); transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s; cursor: pointer; }
+.piece.in { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+.piece:hover { transform: translateY(-4px) rotate(0deg); box-shadow: 0 14px 32px rgba(0,0,0,0.14); }
+.piece img { width: 100%; height: auto; display: block; border-radius: 11px; }
+.piece figcaption { margin: 0.6rem 0.3rem 0; font-size: 0.88rem; color: var(--muted); }
+.lightbox { position: fixed; inset: 0; background: rgba(15,12,6,0.88); display: none; place-items: center; z-index: 50; padding: 1.5rem; cursor: zoom-out; }
+.lightbox.open { display: grid; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 88vh; border-radius: 12px; }
+.lightbox p { color: #eee; text-align: center; margin: 0.8rem 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .yarn-chain ellipse { animation: none; opacity: 1; }
+  .piece { opacity: 1; transform: none; transition: none; }
+  .stitch { transition: none; }
+  .vocab path { stroke-dashoffset: 0; animation: none !important; }
+}
+
+.piece { margin: 0; outline: none; }
+.piece:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.stage { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; border-radius: 11px; background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); overflow: hidden; }
+.piece .stage img { width: 88%; height: 88%; object-fit: contain; border-radius: 0; filter: drop-shadow(0 10px 12px rgba(40,30,10,0.28)); transition: opacity 0.45s, transform 0.45s, filter 0.45s; }
+.piece.playing .stage img { opacity: 0.1; transform: scale(0.94); }
+.pat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; opacity: 0; pointer-events: none; transition: opacity 0.35s; padding: 0.4rem 0.5rem 0.3rem; }
+.piece.playing .pat { opacity: 1; }
+.pat svg { width: 100%; flex: 1 1 0; min-height: 0; overflow: visible; }
+.pat .code { margin: 0; width: 100%; font: 0.68rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: color-mix(in srgb, var(--card) 86%, transparent); border-radius: 8px; padding: 0.35rem 0.2rem; }
+.pat .cl { padding: 0 0.4rem; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.pat .cl:not(.on):not(.done) { opacity: 0.45; }
+.pat .stitch, .pat .draw { }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.pat g.pulse { transform-origin: 100px 70px; animation: pulse 0.7s ease; }
+.counts { display: flex; align-items: flex-end; justify-content: center; gap: 0.5rem; height: 96px; margin: 0.3rem 0 0.5rem; }
+.bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 1.9rem; font-size: 0.7rem; color: var(--muted); }
+.bar-col .bar { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; transition: height 0.7s ease; min-height: 0; opacity: 0.85; }
+.bar-col.empty .bar { opacity: 0; }
+.bar-col .bar-n { color: var(--fg); font-size: 0.68rem; height: 1em; }
+.bar-col .bar-r { margin-top: 2px; border-top: 1px solid var(--border); width: 100%; text-align: center; }
+.piece .stage img { position: absolute; inset: 6%; width: 88%; height: 88%; max-width: none; border: 0; box-shadow: none; background: none; margin: 0; padding: 0; border-radius: 0; }
+.case figure.piece:not(.demo):not(.pinned):not(.wide-fig) .stage img { position: absolute; inset: 6%; width: 88%; height: 88%; max-width: none; border: 0; border-radius: 0; }

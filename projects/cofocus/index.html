@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoFocus · Elena Yuran Bai</title>
+  <meta name="description" content="CoFocus is a community-based focus app where friends build a virtual town together. A case study in interdependent gamification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="../../index.html">Elena Yuran Bai</a>
+    <nav><a href="../../index.html#projects" class="on">Projects</a><a href="../../index.html#writing">Writing</a><a href="../../index.html#making">Art and Making</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+  </header>
+
+  <main class="case">
+    <header class="case-head">
+      <p class="eyebrow">Project · Columbia University · Feb – May 2026</p>
+      <h1>CoFocus</h1>
+      <p class="lead">A focus app where friends build a little town together.</p>
+      <dl class="facts">
+        <div><dt>Advisor</dt><dd>Prof. Brian A. Smith</dd></div>
+        <div><dt>Team</dt><dd>Elena Bai, Tia Ben-Yehoshua, Caroline Cahill</dd></div>
+        <div><dt>Work</dt><dd>Contextual inquiry, storyboarding, design, build, A/B usability study</dd></div>
+        <div><dt>Built with</dt><dd>Google Antigravity, Firebase</dd></div>
+      </dl>
+      <p class="cta"><a class="button" href="https://hci-cofocus-76dc8.web.app/login" target="_blank" rel="noopener">Try the live app ↗</a></p>
+    </header>
+
+    <img class="wide-img" src="town-square.jpg" alt="The CoFocus town square: a town hall surrounded by one house per friend, in a forest clearing">
+
+    <section>
+      <h2>The problem</h2>
+      <p>Focus apps mostly treat focus as a solo sport. Forest and similar tools reward you for staying put and punish you with a wilted virtual tree when you leave, but a wilted tree costs nothing. Meanwhile, studying with friends feels good and tends to turn into a long chat.</p>
+      <p>In our interviews, people kept ending up in cafés for what one of them called <strong>“parallel play”</strong>: working near others who are also working, without any obligation to talk. That is the feeling we wanted to recreate online, without cameras and without strangers.</p>
+    </section>
+
+    <section>
+      <h2>The idea</h2>
+      <p>What if the cost of getting distracted were <em>social</em> instead of symbolic? CoFocus uses <strong>interdependent gamification</strong>: your effort changes what your friends get, and theirs changes what you get.</p>
+      <div class="trio">
+        <div class="card"><h3>Group currency</h3><p class="caption">Focus together and earn currency that only pays for town projects, like building a community garden or decorating for the holidays. The town grows only when people work at the same time.</p></div>
+        <div class="card"><h3>A shared task list</h3><p class="caption">Everyone writes down what they're working on and checks things off where friends can see. Seeing someone else tick a box made people want to tick theirs.</p></div>
+        <div class="card"><h3>Favors</h3><p class="caption">Ask a friend to water your garden or fix your roof. They complete a focus session to do it, so someone is counting on them to finish.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>See it in action</h2>
+      <p>Two short demos: one person starting a solo session, and a group focusing together.</p>
+      <div class="demos">
+        <figure>
+          <video controls preload="none" poster="individual-poster.jpg" playsinline>
+            <source src="individual-session.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Individual session.</strong> Set a duration, list your tasks, start the timer, and earn personal currency to decorate your own house.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" poster="group-poster.jpg" playsinline>
+            <source src="group-session.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Group session.</strong> Friends join the same countdown and shared task list, and the reward goes to the whole town.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inside the app</h2>
+      <div class="shots">
+        <figure><img src="community-tasks.jpg" alt="Community Task Board in the Town Hall" loading="lazy"><figcaption>Town Hall: pick a project to build together.</figcaption></figure>
+        <figure><img src="shared-task-list.jpg" alt="A group focus session with a countdown timer and shared task list" loading="lazy"><figcaption>A group session with a shared countdown and task list.</figcaption></figure>
+        <figure><img src="garden-before.jpg" alt="The community garden before flowers are planted" loading="lazy"><figcaption>The community garden, before…</figcaption></figure>
+        <figure><img src="garden-after.jpg" alt="The community garden after flowers are planted" loading="lazy"><figcaption>…and after finishing a second session together.</figcaption></figure>
+        <figure><img src="house.jpg" alt="An individual house with a furniture shop" loading="lazy"><figcaption>Individual currency decorates your own house.</figcaption></figure>
+        <figure><img src="favors.jpg" alt="The favor section of the House Board" loading="lazy"><figcaption>The House Board, where favor requests live.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>What we tested</h2>
+      <p>We ran a mixed-methods study with <strong>9 university students</strong> in three groups of three friends. Each group worked apart, unobserved, for 30 minutes on Forest (the individual control) and 30 minutes on CoFocus. Afterwards we interviewed everyone and gave a questionnaire. The question: <em>does social accountability through codependent gamification lead to more productive focus sessions than individual gamification?</em></p>
+    </section>
+
+    <section>
+      <h2>What we found</h2>
+      <div class="stats">
+        <div><span class="num">9 / 9</span><span>participants completed the full CoFocus session without significantly losing focus, and all preferred it to Forest</span></div>
+        <div><span class="num">88.9%</span><span>would use CoFocus again for a longer session, vs. 33.3% for Forest</span></div>
+        <div><span class="num">88.9%</span><span>felt more accountable in CoFocus</span></div>
+        <div><span class="num">8 / 9</span><span>said other people's presence helped them stay focused</span></div>
+      </div>
+      <blockquote>“A tree isn't actually gonna die so it doesn't matter if you stop focusing.”<cite>On Forest, from a participant</cite></blockquote>
+      <blockquote>“It's sad being in a library by yourself, but it's better with a friend there … This mimicked that.”<cite>On CoFocus, from a participant</cite></blockquote>
+      <p>A few surprises: people turned the shared task list into a friendly race, and several were delighted just to see a friend's house pop up in the town. Opinions were mixed on longer sessions, since one friend slacking can spoil it for everyone.</p>
+      <p class="muted">These are preliminary results from a small sample (N=9) and one-time 30-minute sessions, so we treat them as promising rather than conclusive. We didn't get to test the favor feature on its own.</p>
+    </section>
+
+    <section>
+      <h2>What I took from it</h2>
+      <p>Sustained attention may be less about stronger rewards or punishments and more about <strong>interdependence</strong>: when your effort visibly matters to someone else, quitting stops being a private decision. Next steps are a longer field study, testing favors by themselves, more town projects, and a mobile version that can block distracting apps.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Elena Yuran Bai</p>
+  </footer>
+
+  <script src="../../script.js"></script>
+  <script src="../../toc.js"></script>
+</body>
+</html>

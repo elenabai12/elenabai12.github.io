@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crochet · Elena Yuran Bai</title>
+  <meta name="description" content="Crochet as building blocks: stitches linked into surfaces, a little like code and a little like topology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="crochet.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="../index.html">Elena Yuran Bai</a>
+    <nav><a href="../index.html#projects">Projects</a><a href="../index.html#writing">Writing</a><a href="../index.html#making" class="on">Art and Making</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+
+  <main class="case">
+    <header class="case-head cr-hero">
+      
+      <h1>Crochet</h1>
+      <svg class="yarn-chain" viewBox="0 0 800 90" aria-hidden="true"><ellipse style="--i:0" cx="34" cy="45" rx="30" ry="15" stroke="#e7c445"/><ellipse style="--i:1" cx="80" cy="45" rx="30" ry="15" stroke="#d6951f"/><ellipse style="--i:2" cx="126" cy="45" rx="30" ry="15" stroke="#68a03d"/><ellipse style="--i:3" cx="172" cy="45" rx="30" ry="15" stroke="#9b7fc4"/><ellipse style="--i:4" cx="218" cy="45" rx="30" ry="15" stroke="#e7c445"/><ellipse style="--i:5" cx="264" cy="45" rx="30" ry="15" stroke="#d6951f"/><ellipse style="--i:6" cx="310" cy="45" rx="30" ry="15" stroke="#68a03d"/><ellipse style="--i:7" cx="356" cy="45" rx="30" ry="15" stroke="#9b7fc4"/><ellipse style="--i:8" cx="402" cy="45" rx="30" ry="15" stroke="#e7c445"/><ellipse style="--i:9" cx="448" cy="45" rx="30" ry="15" stroke="#d6951f"/><ellipse style="--i:10" cx="494" cy="45" rx="30" ry="15" stroke="#68a03d"/><ellipse style="--i:11" cx="540" cy="45" rx="30" ry="15" stroke="#9b7fc4"/><ellipse style="--i:12" cx="586" cy="45" rx="30" ry="15" stroke="#e7c445"/><ellipse style="--i:13" cx="632" cy="45" rx="30" ry="15" stroke="#d6951f"/><ellipse style="--i:14" cx="678" cy="45" rx="30" ry="15" stroke="#68a03d"/><ellipse style="--i:15" cx="724" cy="45" rx="30" ry="15" stroke="#9b7fc4"/></svg>
+      <p class="lead">I think of crochet the way I think of code. Both start with a few simple building blocks, and the art is in how you connect them.</p>
+      <p>In crochet the blocks are stitches. A loop pulled through a loop, repeated, turns one strand of yarn into a surface. It's a bit like topology, too: run nearly the same rule a little differently and the same thread gives you a flat disc, a cup or a closed sphere. What I love is the process of connecting the pieces, and what appears when you do.</p>
+    </header>
+
+    <section>
+      <h2>Stitches as code</h2>
+      <p>Here's a flat disc, round by round. Watch the code on the right follow the yarn. Change only how many stitches go in each ring, and the same rule gives you a cup or a closed sphere instead.</p>
+      <div class="lab">
+        <div class="lab-visual">
+          <svg id="rings" viewBox="-170 -170 340 340" role="img" aria-label="Animation of a crochet disc growing round by round from 6 to 30 stitches"></svg>
+          <div class="lab-status" id="ring-status" aria-live="polite"></div>
+          <div class="ctrls"><button class="chip" id="replay" type="button">↻ Replay</button></div>
+        </div>
+        <div class="lab-code">
+          <pre id="code"><code><span class="cl">loop = magic_ring()  <span class="cm"># a knot</span></span><span class="cl">round 1: sc × 6  <span class="cm"># 6</span></span><span class="cl">round 2: inc × 6  <span class="cm"># 12</span></span><span class="cl">round 3: (sc, inc) × 6  <span class="cm"># 18</span></span><span class="cl">round 4: (sc ×2, inc) × 6  <span class="cm"># 24</span></span><span class="cl">round 5: (sc ×3, inc) × 6  <span class="cm"># 30</span></span><span class="cl">return disc  <span class="cm"># new rule, new shape</span></span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The building blocks</h2>
+      <div class="vocab">
+        <div><svg viewBox="0 0 76 54"><path style="stroke:#e7c445" d="M8 27 C8 14 24 14 26 27 C24 40 8 40 8 27 M22 27 C22 14 40 14 42 27 C40 40 22 40 22 27 M38 27 C38 14 56 14 58 27 C56 40 38 40 38 27"/></svg><b>Chain</b><span>a loop through a loop</span></div>
+        <div><svg viewBox="0 0 76 54"><path style="stroke:#d6951f" d="M24 10 L52 44 M52 10 L24 44"/></svg><b>Single crochet</b><span>short, tight, the workhorse</span></div>
+        <div><svg viewBox="0 0 76 54"><path style="stroke:#68a03d" d="M38 6 V48 M26 14 H50 M28 32 L48 24"/></svg><b>Double crochet</b><span>taller, airier</span></div>
+        <div><svg viewBox="0 0 76 54"><path style="stroke:#9b7fc4" d="M38 8 V24 M38 24 L22 46 M38 24 L54 46"/></svg><b>Increase</b><span>one stitch becomes two</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Some things I've made</h2>
+      <div class="gallery">
+        <figure class="piece" data-pattern="sun" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3479.png" alt="A smiling sun with curly legs, crocheted in yellow and gold" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>A smiling sun</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="shell" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3481.png" alt="A swatch of shell stitch in alternating purple and green rows" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>Shell stitch</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="heart" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3477.png" alt="A purple and yellow heart charm with a chain loop" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>A heart charm</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="hat" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3482.png" alt="A crocheted hat in green, mustard and cream panels" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>A hat in three colors</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="leaf" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3476.png" alt="A green leaf-shaped charm with open loops and a chain loop" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>A leaf charm</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="puff" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3478.png" alt="A round yellow piece worked in puff stitch from the center out" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>Puff stitch, in the round</figcaption>
+        </figure>
+        <figure class="piece" data-pattern="granny" tabindex="0">
+          <div class="stage">
+            <img src="../images/crochet/cut/IMG_3480.png" alt="A triangular granny motif with a mustard flower, cream petals and green border" loading="lazy">
+            <div class="pat" aria-hidden="true"><svg viewBox="0 0 200 150"></svg><pre class="code"></pre></div>
+          </div>
+          <figcaption>A granny triangle</figcaption>
+        </figure>
+      </div>
+      <p class="refs">Hover over a piece (or tap it on a phone) to watch it being made, as code.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Elena Yuran Bai</p>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="crochet.js"></script>
+</body>
+</html>
