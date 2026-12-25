@@ -27,7 +27,7 @@
   /* ---------- solar system ---------- */
   #home { position:fixed; inset:0; display:grid; place-items:center; transition:opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
   body.open #home { opacity:0; transform:scale(.5); pointer-events:none; }
-  .system { --pk:1.12; --S:min(96vmin,860px); width:var(--S); height:var(--S); position:relative; }
+  .system { --pk:1.12; --S:min(92vmin,860px,calc((100vh - 76px) / 1.09)); width:var(--S); height:var(--S); position:relative; }
   .orbit { position:absolute; left:50%; top:50%; border:1px solid var(--line); border-radius:50%; transform:translate(-50%,-50%); }
   .arm { position:absolute; left:50%; top:50%; width:0; height:0; animation:spin var(--t) linear var(--dl) infinite; }
   .at { position:absolute; left:calc(var(--r) * -1); top:0; }
@@ -174,7 +174,7 @@
     .hello h1 { font-size:1.85rem; }
     .hello p { font-size:.8rem; line-height:1.45; white-space:normal; margin:0; }
     .lab { font-size:1rem; }
-    .planet.ghost .lab { white-space:normal; width:max-content; max-width:6.2rem; line-height:1.15; }
+    .planet.ghost .lab { white-space:normal; width:max-content; max-width:4.8rem; line-height:1.15; }
     .inner { padding:6.2rem 1.2rem 3rem; }
     .view h2 { font-size:clamp(1.8rem,9vw,2.4rem); }
     .story .para { font-size:1.08rem; }
@@ -342,9 +342,9 @@
   function ghost(b,dl,pk){var g=document.createElement('div');g.className='arm';g.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';g.innerHTML='<div class="at"><span class="planet ghost" style="--d:calc(var(--S) * '+b.d+' * '+pk+');--t:'+b.t+'s;--dl:'+dl+';width:var(--d);height:var(--d)"><span class="lab">'+b.n+'</span></span></div>';lbox.appendChild(g);}
   var PHONE=window.matchMedia('(max-width:640px)').matches;
   if(PHONE){
-    var RR={projects:.25,writing:.355,about:.355,making:.46};
+    var RR={projects:.24,writing:.335,about:.335,making:.43};
     BODIES.forEach(function(b){ if(RR[b.v]) b.r=RR[b.v]; });
-    var ors=document.querySelectorAll('.orbit'); [50,71,92].forEach(function(w,i){ if(ors[i]){ ors[i].style.width=w+'%'; ors[i].style.height=w+'%'; } });
+    var ors=document.querySelectorAll('.orbit'); [48,67,86].forEach(function(w,i){ if(ors[i]){ ors[i].style.width=w+'%'; ors[i].style.height=w+'%'; } });
   }
   BODIES.forEach(function(b){
     var dl=(-b.t*b.ph)+'s';
