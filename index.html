@@ -44,7 +44,12 @@
 
   .planet { position:absolute; width:var(--d); height:var(--d); border:0; padding:0; border-radius:50%; background:none; cursor:pointer; animation:unspin var(--t) linear var(--dl) infinite; transition:scale .35s; color:inherit; filter:drop-shadow(0 0 14px var(--glow)); }
   #labels { position:absolute; inset:0; z-index:8; pointer-events:none; }
-  .planet.ghost { pointer-events:none; filter:none; animation:unspin var(--t) linear var(--dl) infinite; }
+  @property --a { syntax:'<angle>'; inherits:true; initial-value:0deg; }
+  @keyframes ang { to { --a:360deg; } }
+  .planet.ghost { pointer-events:none; filter:none; animation:unspin var(--t) linear var(--dl) infinite, ang var(--t) linear var(--dl) infinite; }
+  /* label sits on the outer side of its planet (away from the photo) */
+  .system:has(.planet:hover) .planet.ghost { animation-play-state:paused; }
+  .planet.ghost.out .lab { --ux:cos(calc(var(--a) + 180deg)); --uy:sin(calc(var(--a) + 180deg)); left:calc(50% + var(--ux) * (var(--d) * .5 + 9px)); top:calc(50% + var(--uy) * (var(--d) * .5 + 9px)); transform:translate(calc(-50% + var(--ux) * 50%), calc(-50% + var(--uy) * 50%)); }
   .planet:hover { scale:1.15; cursor:pointer; }
   .planet:hover .tex, .planet:hover .shade { filter:brightness(1.12); }
   .system:has(.planet:hover) .arm, .system:has(.planet:hover) .planet, .system:has(.planet:hover) .shade { animation-play-state:paused; }
@@ -361,7 +366,7 @@
   ];
   var box=document.getElementById('bodies');
   var lbox=document.getElementById('labels');
-  function ghost(b,dl,pk){var g=document.createElement('div');g.className='arm';g.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';g.innerHTML='<div class="at"><span class="planet ghost" style="--d:calc(var(--S) * '+b.d+' * '+pk+');--t:'+b.t+'s;--dl:'+dl+';width:var(--d);height:var(--d)"><span class="lab">'+b.n+'</span></span></div>';lbox.appendChild(g);}
+  function ghost(b,dl,pk){var g=document.createElement('div');g.className='arm';g.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';g.innerHTML='<div class="at"><span class="planet ghost'+(PHONE&&b.v!=='projects'?'':' out')+'" style="--d:calc(var(--S) * '+b.d+' * '+pk+');--t:'+b.t+'s;--dl:'+dl+';width:var(--d);height:var(--d)"><span class="lab">'+b.n+'</span></span></div>';lbox.appendChild(g);}
   var PHONE=window.matchMedia('(max-width:640px)').matches;
   if(PHONE){
     var RR={projects:.24,writing:.335,about:.335,making:.43};
