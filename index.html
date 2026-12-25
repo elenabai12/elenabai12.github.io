@@ -59,7 +59,7 @@
     background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
   .tex { filter:contrast(1.15) saturate(1.08); }
   .tex, .shade { -webkit-mask:radial-gradient(circle closest-side, #000 93%, rgba(0,0,0,.6) 97.5%, transparent 100%); mask:radial-gradient(circle closest-side, #000 93%, rgba(0,0,0,.6) 97.5%, transparent 100%); }
-  .sun { z-index:6; } .hello { text-shadow:0 1px 12px #000, 0 0 3px #000; }
+  .sun { z-index:6; pointer-events:none; } .hello { text-shadow:0 1px 12px #000, 0 0 3px #000; }
   .lab { position:absolute; left:50%; top:calc(100% + 9px); transform:translateX(-50%); white-space:nowrap; text-align:center; font-family:var(--serif); font-size:1rem; color:var(--fg); text-shadow:0 1px 10px #000; pointer-events:none; }
   .lab small { display:none; font-family:var(--sans); font-size:.7rem; color:var(--muted); margin-top:.1rem; opacity:0; transition:opacity .3s; letter-spacing:.02em; }
   .planet:hover .lab small, .moon:hover .lab small { opacity:1; }
