@@ -68,7 +68,8 @@
   @keyframes breathe { 50% { transform:scale(1.07); opacity:.75; } }
   .photo { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#222; }
   .photo img { position:absolute; max-width:none; }
-  .hello { position:fixed; left:2.2rem; bottom:2rem; text-align:left; max-width:22rem; z-index:7; pointer-events:none; }
+  .hello { position:fixed; left:2.2rem; top:2.85rem; text-align:left; max-width:none; white-space:nowrap; z-index:7; pointer-events:none; }
+  .hello h1 { display:none; }
   .hello h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.25rem,2.5vmin,1.8rem); }
   .hello p { color:var(--muted); font-size:clamp(.76rem,1.6vmin,.92rem); margin-top:.25rem; }
 
@@ -168,9 +169,9 @@
     nav a { white-space:nowrap; } nav a i { display:none; }
     .system { --S:min(93vw,92vh); --pk:1.75; --pkb:1.1; }
     .sun { width:27%; }
-    .hello { position:absolute; left:50%; bottom:auto; top:calc(100% + 1.6rem); transform:translateX(-50%); text-align:center; width:min(92vw,22rem); max-width:none; }
+    .hello { position:fixed; left:1.4rem; top:2.7rem; transform:none; text-align:left; width:calc(100vw - 2.8rem); max-width:none; white-space:normal; }
     .hello h1 { font-size:1.85rem; }
-    .hello p { font-size:.88rem; line-height:1.4; white-space:normal; }
+    .hello p { font-size:.8rem; line-height:1.4; white-space:normal; margin:0; }
     .lab { font-size:1rem; }
     .planet.ghost .lab { white-space:normal; width:max-content; max-width:6.2rem; line-height:1.15; }
     .inner { padding:6.2rem 1.2rem 3rem; }
