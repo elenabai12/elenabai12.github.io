@@ -386,6 +386,8 @@
       else { var i=document.createElement('input'); i.value=a; i.style.cssText='position:fixed;opacity:0'; document.body.appendChild(i); i.select(); var ok=false; try{ok=document.execCommand('copy');}catch(e){} i.remove(); if(ok) flash('Copied \u2713'); else fallback(); }
     });
   })();
+  // optional preview: ?k=1 gives round orbits on phones, ?k=1.22 the slight oval (default)
+  (function(){var k=parseFloat(new URLSearchParams(location.search).get('k'));if(k>=1&&k<=2){var sy=document.querySelector('.system');sy.style.setProperty('--k',k);sy.style.setProperty('--ik',1/k);}})();
   // ----- routing
   function go(id){
     document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('show',v.id===id);if(v.id===id)v.scrollTop=0;});
