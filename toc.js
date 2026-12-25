@@ -37,16 +37,36 @@
   document.body.appendChild(nav);
 
   var ref = document.querySelector('main article') || main;
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'toc-fab';
+  fab.setAttribute('aria-expanded', 'false');
+  fab.innerHTML = '<span class="ic" aria-hidden="true"></span><span class="cur">Contents</span>';
+  document.body.appendChild(fab);
+  var curLabel = fab.querySelector('.cur'), compact = false;
+  function setOpen(o) {
+    nav.classList.toggle('sheet-open', o);
+    fab.setAttribute('aria-expanded', o ? 'true' : 'false');
+    nav.style.display = (compact && !o) ? 'none' : 'block';
+  }
+  fab.addEventListener('click', function () { setOpen(!nav.classList.contains('sheet-open')); });
+  nav.addEventListener('click', function (e) { if (compact && e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (compact && nav.classList.contains('sheet-open') && !nav.contains(e.target) && !fab.contains(e.target)) setOpen(false);
+  });
   function place() {
     var r = ref.getBoundingClientRect();
     var room = r.left;
-    nav.style.display = room >= 215 ? 'block' : 'none';
-    nav.style.left = Math.max(12, room - 200) + 'px';
+    compact = room < 215;
+    nav.classList.toggle('sheet', compact);
+    fab.style.display = compact ? 'flex' : 'none';
+    if (compact) { setOpen(nav.classList.contains('sheet-open')); }
+    else { nav.classList.remove('sheet-open'); nav.style.display = 'block'; nav.style.left = Math.max(12, room - 200) + 'px'; }
   }
   function spy() {
     var y = window.scrollY + 140, cur = items[0];
     items.forEach(function (it) { if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = it; });
     items.forEach(function (it) { it.a.classList.toggle('on', it === cur); });
+    curLabel.textContent = cur.label.replace(/[“”]/g, '"');
   }
   window.addEventListener('resize', place);
   window.addEventListener('scroll', spy, { passive: true });
