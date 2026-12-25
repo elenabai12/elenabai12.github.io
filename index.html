@@ -167,7 +167,7 @@
     body:not(.open) nav { width:auto; }
     body:not(.open) nav a:not(.contact) { display:none; }
     nav a { white-space:nowrap; } nav a i { display:none; }
-    .system { --S:min(93vw,92vh); --pk:1.75; --pkb:1.1; --k:1.22; --ik:calc(1 / 1.22); transform:scaleY(var(--k)); }
+    .system { --S:min(93vw,92vh); --pk:1.75; --pkb:1.1;  }
     .sun { width:27%; }
     .hello { position:fixed; left:1.4rem; top:3.1rem; transform:none; text-align:left; width:62vw; max-width:none; white-space:normal; }
     body:not(.open) nav a.contact { padding:.38rem .9rem; border:1px solid rgba(255,255,255,.28); border-radius:999px; color:var(--fg); background:rgba(255,255,255,.05); }
@@ -340,6 +340,12 @@
   var box=document.getElementById('bodies');
   var lbox=document.getElementById('labels');
   function ghost(b,dl,pk){var g=document.createElement('div');g.className='arm';g.style.cssText='--t:'+b.t+'s;--dl:'+dl+';--r:calc(var(--S) * '+b.r+')';g.innerHTML='<div class="at"><span class="planet ghost" style="--d:calc(var(--S) * '+b.d+' * '+pk+');--t:'+b.t+'s;--dl:'+dl+';width:var(--d);height:var(--d)"><span class="lab">'+b.n+'</span></span></div>';lbox.appendChild(g);}
+  var PHONE=window.matchMedia('(max-width:640px)').matches;
+  if(PHONE){
+    var RR={projects:.25,writing:.355,about:.355,making:.46};
+    BODIES.forEach(function(b){ if(RR[b.v]) b.r=RR[b.v]; });
+    var ors=document.querySelectorAll('.orbit'); [50,71,92].forEach(function(w,i){ if(ors[i]){ ors[i].style.width=w+'%'; ors[i].style.height=w+'%'; } });
+  }
   BODIES.forEach(function(b){
     var dl=(-b.t*b.ph)+'s';
     var arm=document.createElement('div');arm.className='arm';
@@ -386,8 +392,6 @@
       else { var i=document.createElement('input'); i.value=a; i.style.cssText='position:fixed;opacity:0'; document.body.appendChild(i); i.select(); var ok=false; try{ok=document.execCommand('copy');}catch(e){} i.remove(); if(ok) flash('Copied \u2713'); else fallback(); }
     });
   })();
-  // optional preview: ?k=1 gives round orbits on phones, ?k=1.22 the slight oval (default)
-  (function(){var k=parseFloat(new URLSearchParams(location.search).get('k'));if(k>=1&&k<=2){var sy=document.querySelector('.system');sy.style.setProperty('--k',k);sy.style.setProperty('--ik',1/k);}})();
   // ----- routing
   function go(id){
     document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('show',v.id===id);if(v.id===id)v.scrollTop=0;});
